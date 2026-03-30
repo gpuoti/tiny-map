@@ -15,6 +15,8 @@ namespace tiny {
     using value_t = V;
 
     using item_t = std::pair<key_t, value_t>;
+    using iterator_t = typename std::vector<item_t>::iterator;
+    using const_iterator_t = typename std::vector<item_t>::const_iterator;
 
 
     unordered_map() = default;
@@ -73,6 +75,28 @@ namespace tiny {
 
       return item->second;
     }
+
+
+    iterator_t begin() {
+      return m_items.begin();
+    }
+
+
+    const_iterator_t begin() const {
+      return m_items.begin();
+    }
+
+
+    iterator_t end() {
+      return m_items.end();
+    }
+
+    
+    const_iterator_t end() const {
+      return m_items.end();
+    }
+
+
 
      
   private:
